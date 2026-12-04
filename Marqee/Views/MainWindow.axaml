@@ -1,22 +1,292 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Marqee.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Marqee.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="Marqee">
+        x:CompileBindings="True"
+        Title="Marqee"
+        Width="1440"
+        Height="960"
+        MinWidth="1080"
+        MinHeight="720"
+        Background="#F1F2F1">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
+    <Window.Styles>
+        <Style Selector="TextBlock.page-title">
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#17212B" />
+        </Style>
+        <Style Selector="TextBlock.section-title">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#17212B" />
+        </Style>
+        <Style Selector="TextBlock.muted">
+            <Setter Property="Foreground" Value="#657383" />
+        </Style>
+        <Style Selector="Border.surface">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#D9DEDA" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+        <Style Selector="Border.status-pass">
+            <Setter Property="Background" Value="#EAF0EC" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="8,3" />
+        </Style>
+        <Style Selector="Border.status-fail">
+            <Setter Property="Background" Value="#F3ECEB" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="8,3" />
+        </Style>
+        <Style Selector="Border.status-review">
+            <Setter Property="Background" Value="#F2F0E9" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="8,3" />
+        </Style>
+        <Style Selector="Border.status-pass > TextBlock">
+            <Setter Property="Foreground" Value="#3D5B4A" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Border.status-fail > TextBlock">
+            <Setter Property="Foreground" Value="#79504A" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Border.status-review > TextBlock">
+            <Setter Property="Foreground" Value="#70613E" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Border.evidence">
+            <Setter Property="Background" Value="#F6F7F6" />
+            <Setter Property="BorderBrush" Value="#E0E3E0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <Style Selector="Border.empty-evidence">
+            <Setter Property="Background" Value="#F6F4ED" />
+            <Setter Property="BorderBrush" Value="#E2DCCB" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#496355" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="#496355" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="14,8" />
+        </Style>
+        <Style Selector="Button.secondary">
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="10,7" />
+        </Style>
+    </Window.Styles>
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+    <Grid ColumnDefinitions="224,*">
+        <Border Grid.Column="0" Background="#252E2B">
+            <Grid RowDefinitions="Auto,*,Auto" Margin="20,24">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Border Background="#DCE5DF" CornerRadius="3" Width="34" Height="34">
+                        <TextBlock Text="M"
+                                   Foreground="#40584B"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center" Spacing="1">
+                        <TextBlock Text="Marqee" Foreground="White" FontSize="18" FontWeight="Bold" />
+                        <TextBlock Text="ASSESSMENT REVIEW" Foreground="#B4BFBA" FontSize="10" />
+                    </StackPanel>
+                </StackPanel>
 
+                <StackPanel Grid.Row="1" Margin="0,44,0,0" Spacing="8">
+                    <TextBlock Text="WORKSPACE" Foreground="#AAB6B0" FontSize="10" Margin="10,0,0,8" />
+                    <Border Background="#38423F" CornerRadius="3" Padding="12,10">
+                        <TextBlock Text="Assessment review" Foreground="White" FontWeight="SemiBold" />
+                    </Border>
+                    <TextBlock Text="Assessments" Foreground="#C4CBC7" Margin="12,8" />
+                    <TextBlock Text="Review history" Foreground="#C4CBC7" Margin="12,8" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Spacing="4">
+                    <Border Height="1" Background="#46514C" Margin="0,0,0,12" />
+                    <TextBlock Text="Local workspace" Foreground="White" FontWeight="SemiBold" />
+                    <TextBlock Text="Student files stay on this device" Foreground="#B4BFBA" FontSize="11" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="1120" HorizontalAlignment="Center" Margin="40,32,40,48" Spacing="24">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="ASSESSMENTS  /  REVIEW SUBMISSION" Foreground="#657383" FontSize="11" FontWeight="SemiBold" />
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                        <TextBlock Classes="page-title" Text="Assessment review" />
+                        <Border Grid.Column="1" Grid.RowSpan="2" Classes="surface" Padding="14,9" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Ellipse Width="8" Height="8" Fill="#A89155" VerticalAlignment="Center" />
+                                <TextBlock Text="TEACHER REVIEW REQUIRED" FontSize="10" FontWeight="Bold" Foreground="#70613E" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Row="1"
+                                   Text="Review the automated findings, then record your own decision."
+                                   Classes="muted"
+                                   Margin="0,4,0,0" />
+                    </Grid>
+                </StackPanel>
+
+                <Border Classes="surface" Padding="22">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                        <StackPanel Spacing="7">
+                            <TextBlock Text="ICTPRG549 · Assessment 2" Foreground="#496355" FontWeight="SemiBold" FontSize="12" />
+                            <TextBlock Text="Build and test a command-line application" FontSize="20" FontWeight="SemiBold" Foreground="#17212B" TextWrapping="Wrap" />
+                            <TextBlock Text="Submission: assessment-2.zip  ·  Checked 4 Dec 2026, 9:42 am" Classes="muted" FontSize="12" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Grid.RowSpan="3" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="5">
+                            <TextBlock Text="STUDENT" Classes="muted" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                            <TextBlock Text="Jordan Lee" FontSize="16" FontWeight="SemiBold" Foreground="#17212B" HorizontalAlignment="Right" />
+                            <TextBlock Text="Student ID · 20481736" Classes="muted" FontSize="12" HorizontalAlignment="Right" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="14">
+                    <Border Classes="surface" Padding="16">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="AUTOMATED PASS" Classes="muted" FontSize="10" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding PassCount}" FontSize="26" FontWeight="Bold" Foreground="#496355" />
+                            <TextBlock Text="Checks met" Classes="muted" FontSize="11" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Classes="surface" Padding="16">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="AUTOMATED FAIL" Classes="muted" FontSize="10" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding FailCount}" FontSize="26" FontWeight="Bold" Foreground="#79504A" />
+                            <TextBlock Text="Checks not met" Classes="muted" FontSize="11" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Classes="surface" Padding="16">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="NEEDS REVIEW" Classes="muted" FontSize="10" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding NeedsReviewCount}" FontSize="26" FontWeight="Bold" Foreground="#70613E" />
+                            <TextBlock Text="Teacher judgement" Classes="muted" FontSize="11" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="3" Classes="surface" Padding="16">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="TEACHER DECISION" Classes="muted" FontSize="10" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding OverallDecision}" FontSize="16" FontWeight="Bold" Foreground="#17212B" TextWrapping="Wrap" />
+                            <TextBlock Text="Final outcome" Classes="muted" FontSize="11" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Criteria review" Classes="section-title" />
+                            <TextBlock Text="Automated verdicts are evidence, not the final assessment decision." Classes="muted" FontSize="12" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Results.Count}" Classes="muted" />
+                            <TextBlock Text="criteria" Classes="muted" />
+                        </StackPanel>
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding Results}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CriterionResultViewModel">
+                                <Border Classes="surface" Padding="18" Margin="0,0,0,12">
+                                    <StackPanel Spacing="14">
+                                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="{Binding CriterionCode}" Foreground="#496355" FontSize="11" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" Foreground="#17212B" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Classes="status-pass" IsVisible="{Binding IsPass}" VerticalAlignment="Center">
+                                                <TextBlock Text="PASS" FontSize="10" />
+                                            </Border>
+                                            <Border Grid.Column="1" Classes="status-fail" IsVisible="{Binding IsFail}" VerticalAlignment="Center">
+                                                <TextBlock Text="FAIL" FontSize="10" />
+                                            </Border>
+                                            <Border Grid.Column="1" Classes="status-review" IsVisible="{Binding IsNeedsReview}" VerticalAlignment="Center">
+                                                <TextBlock Text="NEEDS REVIEW" FontSize="10" />
+                                            </Border>
+                                            <TextBlock Grid.Row="1" Text="{Binding CheckType}" Classes="muted" FontSize="11" Margin="0,3,0,0" />
+                                        </Grid>
+
+                                        <StackPanel IsVisible="{Binding HasEvidence}" Spacing="6">
+                                            <TextBlock Text="CHECK OUTPUT" Foreground="#657383" FontSize="10" FontWeight="SemiBold" />
+                                            <Border Classes="evidence">
+                                                <ScrollViewer MaxHeight="140"
+                                                              HorizontalScrollBarVisibility="Auto"
+                                                              VerticalScrollBarVisibility="Auto">
+                                                    <TextBlock Text="{Binding Evidence}"
+                                                               FontFamily="Cascadia Code, Consolas, monospace"
+                                                               FontSize="11"
+                                                               TextWrapping="NoWrap"
+                                                               Foreground="#33404C" />
+                                                </ScrollViewer>
+                                            </Border>
+                                        </StackPanel>
+
+                                        <Border IsVisible="{Binding HasNoEvidence}" Classes="empty-evidence">
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="No automated evidence for this criterion" FontWeight="SemiBold" Foreground="#70613E" />
+                                                <TextBlock Text="The submission and reference answer are shown below for your review." FontSize="12" Foreground="#70664C" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Grid IsVisible="{Binding HasWrittenResponse}" ColumnDefinitions="*,*" ColumnSpacing="12">
+                                            <StackPanel Spacing="6">
+                                                <TextBlock Text="STUDENT RESPONSE" Foreground="#657383" FontSize="10" FontWeight="SemiBold" />
+                                                <Border Classes="evidence">
+                                                    <TextBlock Text="{Binding StudentResponse}" Foreground="#33404C" FontSize="12" TextWrapping="Wrap" />
+                                                </Border>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="6">
+                                                <TextBlock Text="REFERENCE ANSWER" Foreground="#657383" FontSize="10" FontWeight="SemiBold" />
+                                                <Border Classes="evidence">
+                                                    <TextBlock Text="{Binding ReferenceResponse}" Foreground="#33404C" FontSize="12" TextWrapping="Wrap" />
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Border Height="1" Background="#E8ECF0" />
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Spacing="3">
+                                                <TextBlock Text="TEACHER DECISION" Foreground="#657383" FontSize="10" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding TeacherDecision}" Foreground="#17212B" FontSize="12" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                                <Button Classes="secondary" Content="Competent" Command="{Binding MarkCompetentCommand}" />
+                                                <Button Classes="secondary" Content="Not yet competent" Command="{Binding MarkNotYetCompetentCommand}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <Border Classes="surface" Padding="20">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Final assessment outcome" Classes="section-title" />
+                            <TextBlock Text="This decision is made by you and is separate from the automated results." Classes="muted" FontSize="12" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <Button Classes="secondary" Content="Not yet competent" Command="{Binding MarkOverallNotYetCompetentCommand}" />
+                            <Button Classes="primary" Content="Mark competent" Command="{Binding MarkOverallCompetentCommand}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
 </Window>
