@@ -6,6 +6,9 @@ namespace Marqee.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
+    [ObservableProperty]
+    public partial PrototypeScreen CurrentScreen { get; set; } = PrototypeScreen.Landing;
+
     public ObservableCollection<CriterionResultViewModel> Results { get; } =
     [
         new CriterionResultViewModel(
@@ -66,11 +69,50 @@ public partial class MainViewModel : ViewModelBase
     public int FailCount => System.Linq.Enumerable.Count(Results, result => result.IsFail);
     public int NeedsReviewCount => System.Linq.Enumerable.Count(Results, result => result.IsNeedsReview);
 
+    public bool IsLandingScreen => CurrentScreen == PrototypeScreen.Landing;
+    public bool IsAssessmentSetupScreen => CurrentScreen == PrototypeScreen.AssessmentSetup;
+    public bool IsRubricReviewScreen => CurrentScreen == PrototypeScreen.RubricReview;
+    public bool IsSubmissionScreen => CurrentScreen == PrototypeScreen.Submission;
+    public bool IsResultsScreen => CurrentScreen == PrototypeScreen.Results;
+
+    partial void OnCurrentScreenChanged(PrototypeScreen value)
+    {
+        OnPropertyChanged(nameof(IsLandingScreen));
+        OnPropertyChanged(nameof(IsAssessmentSetupScreen));
+        OnPropertyChanged(nameof(IsRubricReviewScreen));
+        OnPropertyChanged(nameof(IsSubmissionScreen));
+        OnPropertyChanged(nameof(IsResultsScreen));
+    }
+
+    [RelayCommand]
+    private void ShowLanding() => CurrentScreen = PrototypeScreen.Landing;
+
+    [RelayCommand]
+    private void ShowAssessmentSetup() => CurrentScreen = PrototypeScreen.AssessmentSetup;
+
+    [RelayCommand]
+    private void ShowRubricReview() => CurrentScreen = PrototypeScreen.RubricReview;
+
+    [RelayCommand]
+    private void ShowSubmission() => CurrentScreen = PrototypeScreen.Submission;
+
+    [RelayCommand]
+    private void ShowResults() => CurrentScreen = PrototypeScreen.Results;
+
     [RelayCommand]
     private void MarkOverallCompetent() => OverallDecision = "Competent";
 
     [RelayCommand]
     private void MarkOverallNotYetCompetent() => OverallDecision = "Not yet competent";
+}
+
+public enum PrototypeScreen
+{
+    Landing,
+    AssessmentSetup,
+    RubricReview,
+    Submission,
+    Results
 }
 
 public enum CriterionVerdict

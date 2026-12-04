@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Marqee.ViewModels"
+             x:Class="Marqee.Views.RubricReviewScreenView"
+             x:DataType="vm:MainViewModel"
+             x:CompileBindings="True">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="1040" HorizontalAlignment="Center" Margin="40,34,40,44" Spacing="22">
+            <StackPanel Spacing="6">
+                <TextBlock Text="STEP 2  /  TEACHER CONFIRMATION" Classes="eyebrow" />
+                <TextBlock Text="Review the draft rubric" Classes="page-title" />
+                <TextBlock Text="Marqee can organise requirements and suggest evidence checks. You approve what is actually assessed."
+                           Classes="muted"
+                           FontSize="13"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Border Background="#F3EFE7" BorderBrush="#D2CCC0" BorderThickness="1" Padding="16">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <TextBlock Text="DRAFT" Foreground="#A4533D" FontWeight="SemiBold" VerticalAlignment="Top" />
+                    <TextBlock Grid.Column="1"
+                               Text="Example suggestions only. A draft cannot become an assessment rubric until a teacher confirms its criteria and evidence."
+                               Foreground="#4F5B59"
+                               FontSize="12"
+                               TextWrapping="Wrap" />
+                </Grid>
+            </Border>
+
+            <Border Classes="paper" Padding="22,18">
+                <StackPanel Spacing="0">
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+                        <StackPanel Spacing="3">
+                            <TextBlock Text="Extracted criteria" Classes="section-title" />
+                            <TextBlock Text="Example assessment · 3 sample entries"
+                                       Classes="muted"
+                                       FontSize="11" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1"
+                                   Text="EDITABLE AFTER IMPORT"
+                                   Classes="eyebrow"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+
+                    <Border BorderBrush="#D9D4CA" BorderThickness="0,1,0,0" Padding="0,14">
+                        <Grid ColumnDefinitions="42,*,Auto" ColumnSpacing="12">
+                            <TextBlock Text="01" Foreground="#A4533D" FontSize="12" FontWeight="SemiBold" />
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Text="Required pages are present" Foreground="#28373B" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="Possible evidence: page inventory and required-section checks."
+                                           Classes="muted"
+                                           FontSize="11"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Border Grid.Column="2" Background="#E7EFE8" BorderBrush="#BCCDBF" BorderThickness="1" Padding="8,4">
+                                <TextBlock Text="CHECKABLE" Classes="status-pass" FontSize="9" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Border BorderBrush="#D9D4CA" BorderThickness="0,1,0,0" Padding="0,14">
+                        <Grid ColumnDefinitions="42,*,Auto" ColumnSpacing="12">
+                            <TextBlock Text="02" Foreground="#A4533D" FontSize="12" FontWeight="SemiBold" />
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Text="Search returns the expected task" Foreground="#28373B" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="Possible evidence: deterministic tests for known inputs and expected results."
+                                           Classes="muted"
+                                           FontSize="11"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Border Grid.Column="2" Background="#E7EFE8" BorderBrush="#BCCDBF" BorderThickness="1" Padding="8,4">
+                                <TextBlock Text="TEST CANDIDATE" Classes="status-pass" FontSize="9" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Border BorderBrush="#D9D4CA" BorderThickness="0,1,0,0" Padding="0,14">
+                        <Grid ColumnDefinitions="42,*,Auto" ColumnSpacing="12">
+                            <TextBlock Text="03" Foreground="#A4533D" FontSize="12" FontWeight="SemiBold" />
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Text="Explain the design choices" Foreground="#28373B" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="Meaning and quality need a teacher's judgement; present the response as evidence, not a verdict."
+                                           Classes="muted"
+                                           FontSize="11"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Border Grid.Column="2" Background="#F3EEDC" BorderBrush="#D8CDAE" BorderThickness="1" Padding="8,4">
+                                <TextBlock Text="TEACHER REVIEW" Classes="status-review" FontSize="9" />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Button Classes="secondary"
+                        Content="Back to assessment"
+                        Command="{Binding ShowAssessmentSetupCommand}"
+                        HorizontalAlignment="Left" />
+                <Button Grid.Column="1"
+                        Classes="primary"
+                        Content="Continue to submission"
+                        Command="{Binding ShowSubmissionCommand}" />
+            </Grid>
+
+            <TextBlock Text="Screen example only · rubric extraction, editing, and approval are not implemented."
+                       Classes="muted"
+                       FontSize="11" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

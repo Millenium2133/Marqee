@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Marqee.ViewModels"
+             x:Class="Marqee.Views.AssessmentSetupScreenView"
+             x:DataType="vm:MainViewModel"
+             x:CompileBindings="True">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="1040" HorizontalAlignment="Center" Margin="40,34,40,44" Spacing="22">
+            <StackPanel Spacing="6">
+                <TextBlock Text="STEP 1  /  ASSESSMENT MATERIALS" Classes="eyebrow" />
+                <TextBlock Text="Set up an assessment" Classes="page-title" />
+                <TextBlock Text="Start with the blank assessment and the marking guide. These provide the structure for a draft rubric."
+                           Classes="muted"
+                           FontSize="13"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                <Border Classes="paper" Padding="20">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Border Background="#315D7C" Width="34" Height="34">
+                                <TextBlock Text="A"
+                                           Foreground="White"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                                <TextBlock Text="Blank assessment" Foreground="#28373B" FontSize="16" FontWeight="SemiBold" />
+                                <TextBlock Text="The original student task or template" Classes="muted" FontSize="11" />
+                            </StackPanel>
+                        </Grid>
+                        <Border Background="#F1F2EF" BorderBrush="#D5D8D4" BorderThickness="1" Padding="18">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="SAMPLE FILE" Classes="eyebrow" />
+                                <TextBlock Text="task-manager-assessment.docx" Foreground="#28373B" FontSize="13" />
+                                <TextBlock Text="DOCX · Example only" Classes="muted" FontSize="11" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Classes="paper" Padding="20">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Border Background="#B65D43" Width="34" Height="34">
+                                <TextBlock Text="R"
+                                           Foreground="White"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                                <TextBlock Text="Marking guide" Foreground="#28373B" FontSize="16" FontWeight="SemiBold" />
+                                <TextBlock Text="Rubric, standards, or reference material" Classes="muted" FontSize="11" />
+                            </StackPanel>
+                        </Grid>
+                        <Border Background="#F1F2EF" BorderBrush="#D5D8D4" BorderThickness="1" Padding="18">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="SAMPLE FILE" Classes="eyebrow" />
+                                <TextBlock Text="marking-guide.pdf" Foreground="#28373B" FontSize="13" />
+                                <TextBlock Text="PDF · Example only" Classes="muted" FontSize="11" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Background="#F3EFE7" BorderBrush="#D2CCC0" BorderThickness="1" Padding="16">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <TextBlock Text="LOCAL" Foreground="#A4533D" FontWeight="SemiBold" VerticalAlignment="Top" />
+                    <TextBlock Grid.Column="1"
+                               Text="Documents are intended to stay on this device. Marqee will extract a draft for teacher review; it will not guess at written or subjective criteria."
+                               Foreground="#4F5B59"
+                               FontSize="12"
+                               TextWrapping="Wrap" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Button Classes="secondary"
+                        Content="Back to home"
+                        Command="{Binding ShowLandingCommand}"
+                        HorizontalAlignment="Left" />
+                <Button Grid.Column="1"
+                        Classes="primary"
+                        Content="Review draft rubric"
+                        Command="{Binding ShowRubricReviewCommand}" />
+            </Grid>
+
+            <TextBlock Text="Screen example only · file selection and parsing are not implemented."
+                       Classes="muted"
+                       FontSize="11" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -10,7 +10,7 @@ build_property.AvaloniaPropertyGeneratorIsEnabled = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
 build_property.AvaloniaMainPackageVersion = 12.2.1
 build_property.AvaloniaPreviewerNetCoreToolPath = /home/hamish/.nuget/packages/avalonia/12.2.1/buildTransitive//../tools/net8.0/designer/Avalonia.Designer.HostApp.dll
-build_property.AvaloniaResourcePaths = /home/hamish/Projects/Marqee/Marqee/Assets/avalonia-logo.ico,/home/hamish/Projects/Marqee/Marqee/App.axaml,/home/hamish/Projects/Marqee/Marqee/Views/MainWindow.axaml
+build_property.AvaloniaResourcePaths = /home/hamish/Projects/Marqee/Marqee/Assets/avalonia-logo.ico,/home/hamish/Projects/Marqee/Marqee/App.axaml,/home/hamish/Projects/Marqee/Marqee/Views/AssessmentSetupScreenView.axaml,/home/hamish/Projects/Marqee/Marqee/Views/LandingScreenView.axaml,/home/hamish/Projects/Marqee/Marqee/Views/MainWindow.axaml,/home/hamish/Projects/Marqee/Marqee/Views/ResultsReviewScreenView.axaml,/home/hamish/Projects/Marqee/Marqee/Views/RubricReviewScreenView.axaml,/home/hamish/Projects/Marqee/Marqee/Views/SubmissionScreenView.axaml
 build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
 build_property._MvvmToolkitIsUsingWindowsRuntimePack = false
 build_property.CsWinRTComponent = 
@@ -37,5 +37,20 @@ build_property.EnableCodeStyleSeverity =
 [/home/hamish/Projects/Marqee/Marqee/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
+[/home/hamish/Projects/Marqee/Marqee/Views/AssessmentSetupScreenView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/hamish/Projects/Marqee/Marqee/Views/LandingScreenView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
 [/home/hamish/Projects/Marqee/Marqee/Views/MainWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/hamish/Projects/Marqee/Marqee/Views/ResultsReviewScreenView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/hamish/Projects/Marqee/Marqee/Views/RubricReviewScreenView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/hamish/Projects/Marqee/Marqee/Views/SubmissionScreenView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

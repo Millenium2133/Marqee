@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Marqee.ViewModels"
+             x:Class="Marqee.Views.SubmissionScreenView"
+             x:DataType="vm:MainViewModel"
+             x:CompileBindings="True">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="1040" HorizontalAlignment="Center" Margin="40,34,40,44" Spacing="22">
+            <StackPanel Spacing="6">
+                <TextBlock Text="STEP 3  /  STUDENT WORK" Classes="eyebrow" />
+                <TextBlock Text="Add a submission" Classes="page-title" />
+                <TextBlock Text="Attach the student's work to the confirmed assessment. The example below is sample data; importing and running checks are not enabled."
+                           Classes="muted"
+                           FontSize="13"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Border Classes="paper" Padding="22">
+                <StackPanel Spacing="16">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="SUBMISSION FILE" Classes="eyebrow" />
+                        <TextBlock Text="One folder or archive for this student"
+                                   Classes="muted"
+                                   FontSize="12" />
+                    </StackPanel>
+
+                    <Border Background="#F1F2EF" BorderBrush="#C9CFCC" BorderThickness="1" Padding="22">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                            <Border Background="#315D7C" Width="42" Height="42">
+                                <TextBlock Text="S"
+                                           Foreground="White"
+                                           FontSize="18"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+                                <TextBlock Text="sample-submission.zip" Foreground="#28373B" FontSize="15" FontWeight="SemiBold" />
+                                <TextBlock Text="Example file · not loaded from disk" Classes="muted" FontSize="11" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="STUDENT" Classes="eyebrow" />
+                            <TextBlock Text="Sample learner" Foreground="#28373B" FontSize="13" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="5">
+                            <TextBlock Text="ASSESSMENT" Classes="eyebrow" />
+                            <TextBlock Text="Task Manager website" Foreground="#28373B" FontSize="13" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Background="#F3EFE7" BorderBrush="#D2CCC0" BorderThickness="1" Padding="14">
+                        <TextBlock Text="For safety, Marqee should inspect files without executing student code until an isolated sandbox is available."
+                                   Foreground="#4F5B59"
+                                   FontSize="12"
+                                   TextWrapping="Wrap" />
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Button Classes="secondary"
+                        Content="Back to rubric"
+                        Command="{Binding ShowRubricReviewCommand}"
+                        HorizontalAlignment="Left" />
+                <Button Grid.Column="1"
+                        Classes="primary"
+                        Content="View sample results"
+                        Command="{Binding ShowResultsCommand}" />
+            </Grid>
+
+            <TextBlock Text="Screen example only · file selection and checker execution are not implemented."
+                       Classes="muted"
+                       FontSize="11" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

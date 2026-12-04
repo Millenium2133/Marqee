@@ -39,15 +39,17 @@ These checkers and the execution sandbox are planned; they are not implemented i
 
 ## Current status and next steps
 
-The Avalonia fixture screen demonstrates all three result states, long check output, missing-evidence handling, student/reference answers, and separate teacher decisions.
+The prototype has five navigable example screens: landing, assessment setup, rubric review, submission intake, and results review. Navigation and teacher-decision buttons work with sample data. File selection, rubric extraction, checker execution, and persistence are not connected.
 
 Next:
 
-1. Define and review the rubric format and result contract.
-2. Build one vertical slice: a single assessment, a small set of checks, and reviewable evidence.
-3. Decide how teachers will provide submissions and how results and decisions will be stored locally.
-4. Validate results against previously marked work with the teacher's permission.
-5. Add known-good submissions with one deliberate defect at a time to a regression suite.
+1. Validate the example workflow with teachers.
+2. Define and review the rubric format and result contract.
+3. Implement local import for assessment materials and student submissions.
+4. Build a teacher-approved rubric draft flow and one safe, reviewable check.
+5. Decide how results and decisions will be stored locally.
+6. Validate results against previously marked work with the teacher's permission.
+7. Add known-good submissions with one deliberate defect at a time to a regression suite.
 
 ## Technology
 

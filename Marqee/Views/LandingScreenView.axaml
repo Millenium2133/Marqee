@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Marqee.ViewModels"
+             x:Class="Marqee.Views.LandingScreenView"
+             x:DataType="vm:MainViewModel"
+             x:CompileBindings="True">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="1040" HorizontalAlignment="Center" Margin="40,34,40,44" Spacing="22">
+            <StackPanel Spacing="6">
+                <TextBlock Text="YOUR MARKING DESK" Classes="eyebrow" />
+                <TextBlock Text="Good morning." Classes="page-title" />
+                <TextBlock Text="A local workspace for checking evidence and making consistent assessment decisions."
+                           Classes="muted"
+                           FontSize="13"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Border Background="#28373B" Padding="26">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="28">
+                    <StackPanel Spacing="12" VerticalAlignment="Center">
+                        <TextBlock Text="START A REVIEW"
+                                   Foreground="#E8B29D"
+                                   FontSize="10"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="Begin with the assessment."
+                                   Foreground="#FFFFFF"
+                                   FontSize="25"
+                                   FontWeight="SemiBold"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="Add the blank assessment and marking guide. Marqee will help organise criteria into a draft rubric for you to check."
+                                   Foreground="#D8DEDA"
+                                   FontSize="13"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="620" />
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Classes="primary"
+                            Content="Set up assessment"
+                            Command="{Binding ShowAssessmentSetupCommand}"
+                            VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="18">
+                <Border Classes="paper" Padding="20">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="PICK UP WHERE YOU LEFT OFF" Classes="eyebrow" />
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Task Manager website"
+                                       Foreground="#28373B"
+                                       FontSize="17"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Text="Example assessment  ·  1 submission ready"
+                                       Classes="muted"
+                                       FontSize="12" />
+                        </StackPanel>
+                        <Border Height="1" Background="#D9D4CA" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Last opened  ·  Today"
+                                       Classes="muted"
+                                       FontSize="11"
+                                       VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Classes="secondary"
+                                    Content="Open example"
+                                    Command="{Binding ShowResultsCommand}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="#F3EFE7" BorderBrush="#D2CCC0" BorderThickness="1" Padding="20">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="THE REVIEW FLOW" Classes="eyebrow" />
+                        <Grid ColumnDefinitions="32,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
+                            <Border Background="#B65D43" Width="26" Height="26">
+                                <TextBlock Text="1" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Grid.Column="1" Text="Add assessment materials" Foreground="#28373B" VerticalAlignment="Center" />
+                            <Border Grid.Row="1" Background="#B65D43" Width="26" Height="26">
+                                <TextBlock Text="2" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="Review the draft rubric" Foreground="#28373B" VerticalAlignment="Center" />
+                            <Border Grid.Row="2" Background="#B65D43" Width="26" Height="26">
+                                <TextBlock Text="3" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="Check a student submission" Foreground="#28373B" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <TextBlock Text="Example screens use sample content. File import and automated checks are not connected yet."
+                       Classes="muted"
+                       FontSize="11" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
