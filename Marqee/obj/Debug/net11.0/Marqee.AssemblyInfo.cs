@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Marqee")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1d6dbd76c7c8f576a2f125161ebc695c0bf6cf2d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8827ff2026e5e5183dccd145ee3dcb710e37867e")]
 [assembly: System.Reflection.AssemblyProductAttribute("Marqee")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Marqee")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

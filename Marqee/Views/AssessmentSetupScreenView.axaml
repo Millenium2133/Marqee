@@ -4,12 +4,13 @@
              x:Class="Marqee.Views.AssessmentSetupScreenView"
              x:DataType="vm:MainViewModel"
              x:CompileBindings="True">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="1040" HorizontalAlignment="Center" Margin="40,34,40,44" Spacing="22">
             <StackPanel Spacing="6">
                 <TextBlock Text="STEP 1  /  ASSESSMENT MATERIALS" Classes="eyebrow" />
                 <TextBlock Text="Set up an assessment" Classes="page-title" />
-                <TextBlock Text="Start with the blank assessment and the marking guide. These provide the structure for a draft rubric."
+                <TextBlock Text="Choose the blank assessment and marking guide. Marqee reads supported files locally and shows what it can extract."
                            Classes="muted"
                            FontSize="13"
                            TextWrapping="Wrap" />
@@ -32,13 +33,43 @@
                                 <TextBlock Text="The original student task or template" Classes="muted" FontSize="11" />
                             </StackPanel>
                         </Grid>
-                        <Border Background="#F1F2EF" BorderBrush="#D5D8D4" BorderThickness="1" Padding="18">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="SAMPLE FILE" Classes="eyebrow" />
-                                <TextBlock Text="task-manager-assessment.docx" Foreground="#28373B" FontSize="13" />
-                                <TextBlock Text="DOCX · Example only" Classes="muted" FontSize="11" />
+                        <StackPanel Spacing="10">
+                            <Button Classes="secondary"
+                                    Content="Choose assessment file"
+                                    Click="SelectAssessment_Click"
+                                    IsEnabled="{Binding AssessmentMaterial.CanBrowse}"
+                                    HorizontalAlignment="Left" />
+                            <TextBlock Text="No file selected" Classes="muted" FontSize="12"
+                                       IsVisible="{Binding AssessmentMaterial.HasNoFile}" />
+                            <TextBlock Text="Reading file locally..."
+                                       Classes="muted" FontSize="12"
+                                       IsVisible="{Binding AssessmentMaterial.IsLoading}" />
+                            <StackPanel Spacing="3" IsVisible="{Binding AssessmentMaterial.HasFile}">
+                                <TextBlock Text="{Binding AssessmentMaterial.FileName}"
+                                           Foreground="#28373B" FontSize="13" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding AssessmentMaterial.Format}"
+                                           Classes="muted" FontSize="11" />
                             </StackPanel>
-                        </Border>
+                            <Border Background="#F1F2EF"
+                                    BorderBrush="#D5D8D4"
+                                    BorderThickness="1"
+                                    Padding="10"
+                                    Height="180"
+                                    IsVisible="{Binding AssessmentMaterial.HasPreview}">
+                                <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                              VerticalScrollBarVisibility="Auto">
+                                    <SelectableTextBlock Text="{Binding AssessmentMaterial.PreviewText}"
+                                                         Foreground="#354248"
+                                                         FontSize="11"
+                                                         TextWrapping="Wrap" />
+                                </ScrollViewer>
+                            </Border>
+                            <TextBlock Text="{Binding AssessmentMaterial.Error}"
+                                       Foreground="#A6423B"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"
+                                       IsVisible="{Binding AssessmentMaterial.HasError}" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 
@@ -58,13 +89,42 @@
                                 <TextBlock Text="Rubric, standards, or reference material" Classes="muted" FontSize="11" />
                             </StackPanel>
                         </Grid>
-                        <Border Background="#F1F2EF" BorderBrush="#D5D8D4" BorderThickness="1" Padding="18">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="SAMPLE FILE" Classes="eyebrow" />
-                                <TextBlock Text="marking-guide.pdf" Foreground="#28373B" FontSize="13" />
-                                <TextBlock Text="PDF · Example only" Classes="muted" FontSize="11" />
+                        <StackPanel Spacing="10">
+                            <Button Classes="secondary"
+                                    Content="Choose marking guide"
+                                    Click="SelectMarkingGuide_Click"
+                                    IsEnabled="{Binding MarkingGuide.CanBrowse}"
+                                    HorizontalAlignment="Left" />
+                            <TextBlock Text="No file selected" Classes="muted" FontSize="12"
+                                       IsVisible="{Binding MarkingGuide.HasNoFile}" />
+                            <TextBlock Text="Reading file locally..."
+                                       Classes="muted" FontSize="12"
+                                       IsVisible="{Binding MarkingGuide.IsLoading}" />
+                            <StackPanel Spacing="3" IsVisible="{Binding MarkingGuide.HasFile}">
+                                <TextBlock Text="{Binding MarkingGuide.FileName}"
+                                           Foreground="#28373B" FontSize="13" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding MarkingGuide.Format}"
+                                           Classes="muted" FontSize="11" />
                             </StackPanel>
-                        </Border>
+                            <Border Background="#F1F2EF"
+                                    BorderBrush="#D5D8D4"
+                                    BorderThickness="1"
+                                    Padding="10"
+                                    Height="180"
+                                    IsVisible="{Binding MarkingGuide.HasPreview}">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <SelectableTextBlock Text="{Binding MarkingGuide.PreviewText}"
+                                                         Foreground="#354248"
+                                                         FontSize="11"
+                                                         TextWrapping="Wrap" />
+                                </ScrollViewer>
+                            </Border>
+                            <TextBlock Text="{Binding MarkingGuide.Error}"
+                                       Foreground="#A6423B"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"
+                                       IsVisible="{Binding MarkingGuide.HasError}" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
             </Grid>
@@ -73,7 +133,7 @@
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
                     <TextBlock Text="LOCAL" Foreground="#A4533D" FontWeight="SemiBold" VerticalAlignment="Top" />
                     <TextBlock Grid.Column="1"
-                               Text="Documents are intended to stay on this device. Marqee will extract a draft for teacher review; it will not guess at written or subjective criteria."
+                               Text="Selected files are previewed locally. Marqee does not upload or save them. Rubric extraction is not implemented yet."
                                Foreground="#4F5B59"
                                FontSize="12"
                                TextWrapping="Wrap" />
@@ -87,11 +147,11 @@
                         HorizontalAlignment="Left" />
                 <Button Grid.Column="1"
                         Classes="primary"
-                        Content="Review draft rubric"
+                        Content="Continue to rubric review"
                         Command="{Binding ShowRubricReviewCommand}" />
             </Grid>
 
-            <TextBlock Text="Screen example only · file selection and parsing are not implemented."
+            <TextBlock Text="Supported here: PDF, DOCX, and UTF-8 TXT · extraction is for preview only."
                        Classes="muted"
                        FontSize="11" />
         </StackPanel>

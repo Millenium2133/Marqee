@@ -137,7 +137,7 @@
                 </StackPanel>
 
                 <TextBlock Grid.Column="2"
-                           Text="SCREEN EXAMPLES · SAMPLE CONTENT"
+                           Text="LOCAL PREVIEW · EXAMPLE RESULTS"
                            Foreground="#CFD3D0"
                            FontSize="9"
                            VerticalAlignment="Center" />

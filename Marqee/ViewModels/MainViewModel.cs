@@ -1,11 +1,58 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Marqee.Services;
+using System;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace Marqee.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
+    private readonly DocumentPreviewService previewService;
+
+    public MainViewModel()
+    {
+        previewService = new DocumentPreviewService();
+        AssessmentMaterial = new DocumentPreviewViewModel(previewService);
+        MarkingGuide = new DocumentPreviewViewModel(previewService);
+        StudentSubmissions.CollectionChanged += OnStudentSubmissionsChanged;
+    }
+
+    public DocumentPreviewViewModel AssessmentMaterial { get; }
+    public DocumentPreviewViewModel MarkingGuide { get; }
+    public ObservableCollection<DocumentPreviewViewModel> StudentSubmissions { get; } = [];
+    public bool HasStudentSubmissions => StudentSubmissions.Count > 0;
+    public bool HasNoStudentSubmissions => !HasStudentSubmissions;
+    public string StudentSubmissionCount =>
+        StudentSubmissions.Count == 1 ? "1 file added" : $"{StudentSubmissions.Count} files added";
+
+    public async Task AddStudentSubmissionAsync(string fileName, Stream stream)
+    {
+        var submission = new DocumentPreviewViewModel(previewService, allowArchive: true);
+        StudentSubmissions.Add(submission);
+        await submission.LoadAsync(fileName, stream);
+    }
+
+    public void ReportStudentSubmissionReadError(string fileName)
+    {
+        var submission = new DocumentPreviewViewModel(previewService, allowArchive: true);
+        submission.ReportReadError(fileName);
+        StudentSubmissions.Add(submission);
+    }
+
+    public void RemoveStudentSubmission(DocumentPreviewViewModel submission) =>
+        StudentSubmissions.Remove(submission);
+
+    private void OnStudentSubmissionsChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(HasStudentSubmissions));
+        OnPropertyChanged(nameof(HasNoStudentSubmissions));
+        OnPropertyChanged(nameof(StudentSubmissionCount));
+    }
+
     [ObservableProperty]
     public partial PrototypeScreen CurrentScreen { get; set; } = PrototypeScreen.Landing;
 

@@ -9,7 +9,7 @@
             <StackPanel Spacing="6">
                 <TextBlock Text="STEP 2  /  TEACHER CONFIRMATION" Classes="eyebrow" />
                 <TextBlock Text="Review the draft rubric" Classes="page-title" />
-                <TextBlock Text="Marqee can organise requirements and suggest evidence checks. You approve what is actually assessed."
+                <TextBlock Text="Rubric generation is not connected yet. These sample criteria show how teacher review will work."
                            Classes="muted"
                            FontSize="13"
                            TextWrapping="Wrap" />
@@ -36,7 +36,7 @@
                                        FontSize="11" />
                         </StackPanel>
                         <TextBlock Grid.Column="1"
-                                   Text="EDITABLE AFTER IMPORT"
+                                   Text="STATIC EXAMPLE"
                                    Classes="eyebrow"
                                    VerticalAlignment="Center" />
                     </Grid>

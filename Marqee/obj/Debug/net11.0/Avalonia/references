@@ -203,4 +203,11 @@
 /home/hamish/.local/share/dotnetup/dotnet/packs/Microsoft.NETCore.App.Ref/11.0.0/ref/net11.0/System.Xml.XPath.dll
 /home/hamish/.local/share/dotnetup/dotnet/packs/Microsoft.NETCore.App.Ref/11.0.0/ref/net11.0/System.Xml.XPath.XDocument.dll
 /home/hamish/.nuget/packages/tmds.dbus.protocol/0.94.1/lib/net9.0/Tmds.DBus.Protocol.dll
+/home/hamish/.nuget/packages/pdfpig/0.1.16/lib/net9.0/UglyToad.PdfPig.Core.dll
+/home/hamish/.nuget/packages/pdfpig/0.1.16/lib/net9.0/UglyToad.PdfPig.dll
+/home/hamish/.nuget/packages/pdfpig/0.1.16/lib/net9.0/UglyToad.PdfPig.DocumentLayoutAnalysis.dll
+/home/hamish/.nuget/packages/pdfpig/0.1.16/lib/net9.0/UglyToad.PdfPig.Fonts.dll
+/home/hamish/.nuget/packages/pdfpig/0.1.16/lib/net9.0/UglyToad.PdfPig.Package.dll
+/home/hamish/.nuget/packages/pdfpig/0.1.16/lib/net9.0/UglyToad.PdfPig.Tokenization.dll
+/home/hamish/.nuget/packages/pdfpig/0.1.16/lib/net9.0/UglyToad.PdfPig.Tokens.dll
 /home/hamish/.local/share/dotnetup/dotnet/packs/Microsoft.NETCore.App.Ref/11.0.0/ref/net11.0/WindowsBase.dll

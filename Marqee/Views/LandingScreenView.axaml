@@ -27,7 +27,7 @@
                                    FontSize="25"
                                    FontWeight="SemiBold"
                                    TextWrapping="Wrap" />
-                        <TextBlock Text="Add the blank assessment and marking guide. Marqee will help organise criteria into a draft rubric for you to check."
+                        <TextBlock Text="Add the blank assessment and marking guide, then review their local text previews. Draft rubric generation is a later step."
                                    Foreground="#D8DEDA"
                                    FontSize="13"
                                    TextWrapping="Wrap"
@@ -89,7 +89,7 @@
                 </Border>
             </Grid>
 
-            <TextBlock Text="Example screens use sample content. File import and automated checks are not connected yet."
+            <TextBlock Text="Local file preview is available. Rubric extraction, automated checks, and saved assessment records are not implemented."
                        Classes="muted"
                        FontSize="11" />
         </StackPanel>

@@ -8,16 +8,35 @@ build_property.AvaloniaNameGeneratorViewFileNamingStrategy = NamespaceAndClassNa
 build_property.AvaloniaNameGeneratorAttachDevTools = true
 build_property.AvaloniaPropertyGeneratorIsEnabled = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
+build_property.AvaloniaUseCompiledBindingsByDefault = true
+build_property.AvaloniaMainPackageVersion = 12.2.1
 build_property.AvaloniaMainPackageVersion = 12.2.1
 build_property.AvaloniaPreviewerNetCoreToolPath = /home/hamish/.nuget/packages/avalonia/12.2.1/buildTransitive//../tools/net8.0/designer/Avalonia.Designer.HostApp.dll
 build_property.AvaloniaResourcePaths = /home/hamish/Projects/Marqee/Marqee/Assets/avalonia-logo.ico,/home/hamish/Projects/Marqee/Marqee/App.axaml,/home/hamish/Projects/Marqee/Marqee/Views/AssessmentSetupScreenView.axaml,/home/hamish/Projects/Marqee/Marqee/Views/LandingScreenView.axaml,/home/hamish/Projects/Marqee/Marqee/Views/MainWindow.axaml,/home/hamish/Projects/Marqee/Marqee/Views/ResultsReviewScreenView.axaml,/home/hamish/Projects/Marqee/Marqee/Views/RubricReviewScreenView.axaml,/home/hamish/Projects/Marqee/Marqee/Views/SubmissionScreenView.axaml
+build_property.TargetFramework = net11.0
+build_property.TargetFramework = net11.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.RuntimeIdentifier = 
+build_property.AppHostRuntimeIdentifier = linux-x64
+build_property.DefaultAppHostRuntimeIdentifier = linux-x64
+build_property.NETCoreSdkPortableRuntimeIdentifier = linux-x64
+build_property.IsTestProject = 
+build_property.HasAvaloniaDiagnosticsSupport = true
+build_property._AvnB64ProjectAssetsFile = L2hvbWUvaGFtaXNoL1Byb2plY3RzL01hcnFlZS9NYXJxZWUvb2JqL3Byb2plY3QuYXNzZXRzLmpzb24=
+build_property._AvnB64ProjectDepsFilePath = 
+build_property._AvnB64ProjectRuntimeConfigFilePath = 
+build_property._AvnB64IntermediateOutputPath = b2JqL0RlYnVnL25ldDExLjAv
+build_property._AvnB64PublishDir = YmluL0RlYnVnL25ldDExLjAvcHVibGlzaC8=
+build_property._AvnB64AvaloniaPreviewerNetCoreToolPath = L2hvbWUvaGFtaXNoLy5udWdldC9wYWNrYWdlcy9hdmFsb25pYS8xMi4yLjEvYnVpbGRUcmFuc2l0aXZlLy8uLi90b29scy9uZXQ4LjAvZGVzaWduZXIvQXZhbG9uaWEuRGVzaWduZXIuSG9zdEFwcC5kbGw=
+build_property._AvnLicenseKeyProducts = 
+build_property._AvnHasLicenseKey = 
+build_property.AvaloniaUILicenseDisableTask = 
 build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
 build_property._MvvmToolkitIsUsingWindowsRuntimePack = false
 build_property.CsWinRTComponent = 
 build_property.CsWinRTAotOptimizerEnabled = 
 build_property.CsWinRTAotWarningLevel = 
-build_property.TargetFramework = net11.0
-build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v11.0
 build_property.TargetPlatformMinVersion = 
 build_property.UsingMicrosoftNETSdkWeb = 
